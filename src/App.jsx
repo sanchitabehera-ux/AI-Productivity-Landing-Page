@@ -1,10 +1,12 @@
-import { 
+import {
   Calendar,
   BookOpen,
   Brain,
   FileQuestion,
   BarChart3
 } from "lucide-react";
+
+import { Quote } from "lucide-react";
 
 function App() {
   const features = [
@@ -35,8 +37,27 @@ function App() {
     }
   ];
 
+  const testimonials = [
+    {
+      name: "Sarah Johnson",
+      role: "Computer Science Student",
+      content: "TaskNova has completely changed how I study. The AI-powered features help me stay organized and focused."
+    },
+    {
+      name: "Michael Lee",
+      role: "Engineering Student",
+      content: "TaskNova has helped me manage my study schedule more effectively. The flashcard feature is particularly useful for quick revisions."
+    },
+    {
+      name: "Emily Davis",
+      role: "Business Student",
+      content: "I love how TaskNova combines all the tools I need in one place. The notes assistant has been a game-changer for me."
+    }
+  ];
+
   return (
     <div className="bg-linear-to-b from-slate-950 via-slate-900 to-slate-950 text-white min-h-screen">
+      {/* Navbar */}
       <header>
         <nav className="flex items-center justify-between px-6 py-4 bg-slate-900 text-white border-b border-slate-800">
           <div></div>
@@ -65,12 +86,13 @@ function App() {
       </header>
 
       <main>
-        <section className="flex flex-col items-center gap-7 text-center max-w-3xl mx-auto py-34">
+        {/* Hero Section */}
+        <section className="flex flex-col items-center gap-7 text-center max-w-3xl mx-auto py-32">
           <h1 className="text-6xl font-bold">
             Your AI Study Partner
-            <br /> for 
+            <br /> for
             <span className="bg-linear-to-r from-violet-400 to-violet-600 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(168,85,247,0.8)]"> Maximum Productivity</span>
-          </h1> 
+          </h1>
 
           <p className="max-w-2xl text-xl text-slate-400 leading-relaxed">
             Plan tasks, take notes, revise with flashcards,
@@ -87,7 +109,8 @@ function App() {
           </div>
         </section>
 
-        <section>
+        {/* Features Section */}
+        <section className="py-32 px-6 mx-auto">
           <div>
             {/* Features Heading */}
             <h2 className="text-4xl font-semibold text-center mb-6">
@@ -102,10 +125,10 @@ function App() {
             {features.map((feature) => {
               const Icon = feature.icon;
               return (
-                <div 
-                key={feature.title} 
-                className="bg-slate-900 border border-slate-800 rounded-2xl p-6 gap-4">
-                  <Icon className="w-10 h-10 text-violet-500 mb-4"/>
+                <div
+                  key={feature.title}
+                  className="bg-slate-900 border border-slate-800 rounded-2xl p-6 gap-4">
+                  <Icon className="w-10 h-10 text-violet-500 mb-6" />
                   <h3 className="text-xl font-semibold mb-3">
                     {feature.title}
                   </h3>
@@ -118,9 +141,45 @@ function App() {
           </div>
         </section>
 
-        <section>
-          Testimonials Section
+        {/* Testimonials Section */}
+        <section className="py-32 px-6">
+          <div className="max-w-6xl mx-auto">
+            {/* Testimonials Heading & Description */}
+            <div>
+              <h2 className="text-4xl font-semibold text-center mb-6">
+                What students are saying about TaskNova
+              </h2>
+              <p className="max-w-2xl text-center text-slate-400 leading-relaxed mx-auto mb-10">
+                Join thousands of students who have transformed their study routine with TaskNova.
+              </p>
+            </div>
+            {/* Testimonials Grids */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {testimonials.map((testimonial) => (
+                <div 
+                key={testimonial.name} 
+                className="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                  <Quote className="w-10 h-10 text-violet-500 mb-6" />
+                  <p className="text-slate-400 italic mb-3">
+                    "{testimonial.content}"
+                  </p>
+                  <div className="flex gap-1 mb-3">
+                    ★ ★ ★ ★ ★
+                  </div>
+                  <div>
+                    <h4 className="text-lg font-semibold">
+                      {testimonial.name}
+                    </h4>
+                    <p className="text-slate-400 text-sm">
+                      {testimonial.role}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </section>
+        
         <section>
           Pricing Section
         </section>
