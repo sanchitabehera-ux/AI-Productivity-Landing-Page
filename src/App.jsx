@@ -14,8 +14,10 @@ import {
 } from "lucide-react";
 
 import { useState } from "react";
+import {Routes, Route} from "react-router-dom";
+import Dashboard from "./pages/Dashboard";
 
-function App() {
+function HomePage() {
   const features = [
     {
       icon: Calendar,
@@ -456,6 +458,15 @@ function App() {
         </div>
       </footer>
     </div>
+  );
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/dashboard" element={<Dashboard />} />
+    </Routes>
   );
 }
 
