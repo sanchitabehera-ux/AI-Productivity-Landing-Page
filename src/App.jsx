@@ -7,7 +7,10 @@ import {
   Quote,
   Check,
   ChevronDown,
-  ChevronRight
+  ChevronRight,
+  CircleUserRound,
+  Menu,
+  X
 } from "lucide-react";
 
 import { useState } from "react";
@@ -126,20 +129,27 @@ function App() {
   ];
 
   const [openFAQ, setOpenFAQ] = useState(null);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
     <div className="bg-linear-to-b from-slate-950 via-slate-900 to-slate-950 text-white min-h-screen">
-      {/* Navbar */}
+      {/* Navbar Section */}
       <header>
         <nav className="flex items-center justify-between px-6 py-4 bg-slate-900 text-white border-b border-slate-800">
-          <div></div>
-          <div className="flex items-center gap-10 max-w-7xl mx-auto">
+
+          
+          {/* Nav Links */}
+          <div className="hidden md:flex items-center gap-10 max-w-7xl mx-auto">
             <ul className="flex gap-10">
-              <li><a href="#features" className="hover:text-purple-400 transition duration-300">Features</a></li>
-              <li><a href="#solutions" className="hover:text-purple-400 transition duration-300">Solutions</a></li>
-              <li><a href="#resources" className="hover:text-purple-400 transition duration-300">Resources</a></li>
+              <li><a href="#features" className="hover:text-purple-400 transition duration-300">Features</a>
+              </li>
+              <li><a href="#solutions" className="hover:text-purple-400 transition duration-300">Solutions</a>
+              </li>
+              <li><a href="#resources" className="hover:text-purple-400 transition duration-300">Resources</a>
+              </li>
             </ul>
 
+            {/* Logo */}
             <div className="font-bold text-2xl">
               <span className="text-purple-500 text-3xl">✦ </span>TaskNova
             </div>
@@ -151,10 +161,39 @@ function App() {
             </ul>
           </div>
 
+          {/* Mobile Menu Button */}
+          <button
+            className="md:hidden text-white focus:outline-none"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}>
+            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+
+          {/* Mobile Logo */}
+          <div className="md:hidden font-bold text-2xl">
+            <span className="text-purple-500 text-3xl">✦ </span>TaskNova
+          </div>
+
+          {/* Sign in Button */}
           <button className="border border-slate-700 text-white py-2 px-5 rounded-xl hover:border-violet-500 hover:bg-violet-500/10 transition-duration-300">
-            Log in
+            <CircleUserRound className="w-5 h-5 text-violet-500 inline-block mr-2" />
+            Sign in
           </button>
         </nav>
+
+        {
+          isMenuOpen && (
+            <div className="md:hidden mt-4 flex flex-col gap-4 bg-slate-900 border-b border-slate-800">
+              <ul className="flex flex-col items-center gap-6 py-6">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#solutions">Solutions</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+              </ul>
+            </div>
+          )
+        }
       </header>
 
       <main>
@@ -199,7 +238,7 @@ function App() {
               return (
                 <div
                   key={feature.title}
-                  className="bg-slate-900 border border-slate-800 rounded-2xl p-6 gap-4">
+                  className="bg-slate-900 border border-slate-800 rounded-2xl p-6 gap-4 hover:border-violet-500 hover:shadow-[0_0_30px_rgba(168,85,247,0.25)] transition duration-300">
                   <Icon className="w-10 h-10 text-violet-500 mb-6" />
                   <h3 className="text-xl font-semibold mb-3">
                     {feature.title}
@@ -230,7 +269,7 @@ function App() {
               {testimonials.map((testimonial) => (
                 <div 
                 key={testimonial.name} 
-                className="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                className="bg-slate-900 border border-slate-800 rounded-2xl p-6 hover:border-violet-500 hover:shadow-[0_0_30px_rgba(168,85,247,0.25)] transition duration-300">
                   <Quote className="w-10 h-10 text-violet-500 mb-6" />
                   <p className="text-slate-400 italic mb-3">
                     "{testimonial.content}"
@@ -271,11 +310,11 @@ function App() {
                 <div 
                 key={plan.name}
                 className={`
-                rounded-2xl p-8 mb-6 relative 
+                rounded-2xl p-8 mb-6 relative hover:shadow-[0_0_30px_rgba(168,85,247,0.25)] transition duration-300
                 ${
                   plan.popular 
-                    ? "bg-violet-500/10 border-2 border-violet-500 scale-105 py-12 px-8 shadow-[0_0_30px_rgba(168,85,247,0.25)]"
-                    : "bg-slate-900 border-slate-800"
+                    ? "bg-violet-500/10 border-2 border-violet-500 scale-105 py-12 px-8"
+                    : "bg-slate-900 border border-slate-800"
                   }`}>
                   {/* Badge */}
                   {plan.popular && (
@@ -339,7 +378,7 @@ function App() {
               {faqs.map((faq, index) => (
                 <div 
                 key={index}
-                className="border border-slate-800 rounded-xl mb-4 transition-all duration-300 hover:border-violet-500 hover:shadow-[0_0_30px_rgba(168,85,247,0.25)]">
+                className="border border-slate-800 rounded-xl mb-4 transition-all duration-500 hover:border-violet-500 hover:shadow-[0_0_30px_rgba(168,85,247,0.25)]">
                   {/* Question Row */}
                   <div 
                   onClick={() =>
@@ -351,13 +390,9 @@ function App() {
                       {faq.question}
                     </h3>
                     <span>
-                      {openFAQ === index ? (
-                        <ChevronDown className={`transition-all duration-300 ${
-                          openFAQ === index ? "rotate-180 text-violet-500" : ""
+                        <ChevronDown className={`w-6 h-6 text-violet-500 transition-transform duration-300 ${
+                          openFAQ === index ? "rotate-180" : ""
                       }`} />
-                      ) : (
-                        <ChevronRight className="w-5 h-5 text-violet-500" />
-                      )}
                     </span>
                   </div>
                   {/* Answer */}
@@ -373,8 +408,52 @@ function App() {
         </section>
       </main>
 
-      <footer>
-        Footer
+      {/* Footer Section */}
+      <footer className="border-t border-slate-800">
+        <div className="max-w-6xl mx-auto py-16 px-6">
+          {/* Brand */}
+          <div className="text-center">
+              <div className="font-semibold text-2xl flex items-center gap-2 justify-center">
+                <span className="text-purple-500 text-3xl">✦ </span>TaskNova
+              </div>
+              <p className="text-gray-400 mt-4 mb-6">
+                Your AI-powered study companion for productivity and success.
+              </p>
+          </div>
+          {/* Footer Grid */}
+          <div className="grid md:grid-cols-3 gap-10 text-center">
+            {/* Products */}
+            <div>
+              <h3 className="font-semibold mb-4">Product</h3>
+              <ul className="space-y-2 text-gray-400">
+                <li><a href="#features" className="hover:text-purple-400 transition duration-300">Features</a></li>
+                <li><a href="#pricing" className="hover:text-purple-400 transition duration-300">Pricing</a></li>
+                <li><a href="#testimonials" className="hover:text-purple-400 transition duration-300">Testimonials</a></li>
+              </ul>
+            </div>
+            {/* Resources */}
+            <div>
+              <h3 className="font-semibold mb-4">Resources</h3>
+              <ul className="space-y-2 text-gray-400">
+                <li><a href="#faq" className="hover:text-purple-400 transition duration-300">FAQ</a></li>
+                <li><a href="#support" className="hover:text-purple-400 transition duration-300">Support</a></li>
+                <li><a href="#blog" className="hover:text-purple-400 transition duration-300">Blog</a></li>
+              </ul>
+            </div>
+            {/* Company */}
+            <div>
+              <h3 className="font-semibold mb-4">Company</h3>
+              <ul className="space-y-2 text-gray-400">
+                <li><a href="#about" className="hover:text-purple-400 transition duration-300">About</a></li>
+                <li><a href="#contact" className="hover:text-purple-400 transition duration-300">Contact</a></li>
+              </ul>
+            </div>
+          </div>
+          {/* Copyright Area */}
+          <div className=" border-t border-slate-800 text-center text-gray-500 mt-10 pt-6">
+            &copy; {new Date().getFullYear()} TaskNova. All rights reserved.
+          </div>
+        </div>
       </footer>
     </div>
   );
