@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 
 import { useState } from "react";
-import {Routes, Route} from "react-router-dom";
+import {Routes, Route, Link} from "react-router-dom";
 import Dashboard from "./pages/Dashboard";
 
 function HomePage() {
@@ -134,10 +134,10 @@ function HomePage() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <div className="bg-linear-to-b from-slate-950 via-slate-900 to-slate-950 text-white min-h-screen">
+    <div className="bg-linear-to-br from-violet-950 via-slate-950 to-purple-950 text-white min-h-screen">
       {/* Navbar Section */}
-      <header>
-        <nav className="flex items-center justify-between px-6 py-4 bg-slate-900 text-white border-b border-slate-800">
+      <header className="sticky top-0 z-50">
+        <nav className="flex items-center justify-between px-6 py-4 bg-slate-900/30 backdrop-blur-md text-white border-b border-slate-800">
 
           
           {/* Nav Links */}
@@ -176,7 +176,7 @@ function HomePage() {
           </div>
 
           {/* Sign in Button */}
-          <button className="border border-slate-700 text-white py-2 px-5 rounded-xl hover:border-violet-500 hover:bg-violet-500/10 transition-duration-300">
+          <button className="border border-slate-700 text-white py-2 px-5 rounded-xl hover:border-violet-500 hover:bg-violet-500/10 transition-duration-300 cursor-pointer">
             <CircleUserRound className="w-5 h-5 text-violet-500 inline-block mr-2" />
             Sign in
           </button>
@@ -213,10 +213,12 @@ function HomePage() {
           </p>
 
           <div className="flex gap-5">
-            <button className="bg-violet-600 text-white py-3 px-5 rounded-xl hover:bg-violet-700 transition duration-300">
-              Get Started Free ⇨
-            </button>
-            <button className="border border-slate-700 text-white py-3 px-5 rounded-xl hover:border-violet-500 hover:bg-violet-500/10 transition duration-300">
+            <Link to="/dashboard">
+              <button className="bg-violet-600 text-white py-3 px-5 rounded-xl hover:bg-violet-700 transition duration-300 cursor-pointer">
+                Get Started Free ⇨
+              </button>
+            </Link>
+            <button className="border border-slate-700 text-white py-3 px-5 rounded-xl hover:border-violet-500 hover:bg-violet-500/10 transition duration-300 cursor-pointer">
               Explore Features
             </button>
           </div>
@@ -240,7 +242,7 @@ function HomePage() {
               return (
                 <div
                   key={feature.title}
-                  className="bg-slate-900 border border-slate-800 rounded-2xl p-6 gap-4 hover:border-violet-500 hover:shadow-[0_0_30px_rgba(168,85,247,0.25)] transition duration-300">
+                  className="bg-slate-900/30 backdrop-blur-md border border-slate-800 rounded-2xl p-6 gap-4 hover:border-violet-500 hover:shadow-[0_0_30px_rgba(168,85,247,0.25)] transition duration-300">
                   <Icon className="w-10 h-10 text-violet-500 mb-6" />
                   <h3 className="text-xl font-semibold mb-3">
                     {feature.title}
@@ -271,7 +273,7 @@ function HomePage() {
               {testimonials.map((testimonial) => (
                 <div 
                 key={testimonial.name} 
-                className="bg-slate-900 border border-slate-800 rounded-2xl p-6 hover:border-violet-500 hover:shadow-[0_0_30px_rgba(168,85,247,0.25)] transition duration-300">
+                className="bg-slate-900/30 backdrop-blur-md border border-slate-800 rounded-2xl p-6 hover:border-violet-500 hover:shadow-[0_0_30px_rgba(168,85,247,0.25)] transition duration-300">
                   <Quote className="w-10 h-10 text-violet-500 mb-6" />
                   <p className="text-slate-400 italic mb-3">
                     "{testimonial.content}"
@@ -316,7 +318,7 @@ function HomePage() {
                 ${
                   plan.popular 
                     ? "bg-violet-500/10 border-2 border-violet-500 scale-105 py-12 px-8"
-                    : "bg-slate-900 border border-slate-800"
+                    : "bg-slate-900/30 backdrop-blur-md border border-slate-800"
                   }`}>
                   {/* Badge */}
                   {plan.popular && (
@@ -349,7 +351,7 @@ function HomePage() {
                   </ul>
                   {/* Select Plan Button */}
                   <button className={`
-                    w-full py-3 rounded-xl font-semibold 
+                    w-full py-3 rounded-xl font-semibold cursor-pointer
                     ${
                       plan.popular 
                         ? "bg-violet-500 hover:bg-violet-600 transition duration-300"
@@ -363,7 +365,7 @@ function HomePage() {
           </div>
         </section>
 
-        {/* FAQ Accordions */}
+        {/* FAQ Section */}
         <section className="py-32 px-6">
           <div className="max-w-6xl mx-auto">
             {/* FAQ Heading & Description */}
@@ -380,7 +382,7 @@ function HomePage() {
               {faqs.map((faq, index) => (
                 <div 
                 key={index}
-                className="border border-slate-800 rounded-xl mb-4 transition-all duration-500 hover:border-violet-500 hover:shadow-[0_0_30px_rgba(168,85,247,0.25)]">
+                className="bg-slate-900/30 backdrop-blur-md border border-slate-800 rounded-xl mb-4 transition-all duration-500 hover:border-violet-500 hover:shadow-[0_0_30px_rgba(168,85,247,0.25)]">
                   {/* Question Row */}
                   <div 
                   onClick={() =>
